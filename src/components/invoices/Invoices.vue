@@ -206,7 +206,7 @@ const restore = {
 
 const refund = {
 	labels : {
-		refund : [4,5]
+		refund : [4,5, 6]
 	},
 	mapped : 'status'
 };
@@ -412,6 +412,11 @@ const handleAddCreditOrPayment = async () : Promise<void> => {
 		temp_obj.row.status.text = meta.status_text;
 		temp_obj.row.status.highlight = meta.highlight;
 		temp_obj.row.balance_due = meta.balance_due;
+		
+		temp_obj.row.refund_status.value = meta.refund_status;
+		temp_obj.row.refund_status.text = meta.refund_status_text;
+		temp_obj.row.refund_status.highlight = meta.refund_highlight;
+
 		closePopup();
 
 	}catch(e){

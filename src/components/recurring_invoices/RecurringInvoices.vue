@@ -1,5 +1,5 @@
 <template>
-	<general-index-page page_title="Manage recurring invoices" :enable_arranged_columns="true" base_url="manage-recurring-invoices" slug="invoices/recurring" :actions="['view','edit', delete_record,  send_sub_email, pause, start, cancel]" @action="handleAction" :add_new="true" :checkbox_actions="['Delete', 'Export CSV']" :key="data.key"></general-index-page>
+	<general-index-page page_title="Manage recurring invoices" :enable_arranged_columns="true" base_url="manage-recurring-invoices" slug="invoices/recurring" :actions="['view','edit', delete_record,  send_sub_email, pause, activate, cancel]" @action="handleAction" :add_new="true" :checkbox_actions="['Delete', 'Export CSV']" :key="data.key"></general-index-page>
 	
 	<ConfirmationPopup :show_popup="data.show_popup" :confirm_text="'Are you sure?'" :blocker="true" :close_outside="false" :scrollable="false" @closed="(e) => closePopup(e)"></ConfirmationPopup>
 </template>
@@ -82,10 +82,10 @@ const pause = {
 
 };
 
-const start = {
+const activate = {
 
 	labels: {
-		start : [1,2,4]
+		activate : [1,2,4]
 	},
 	mapped : 'status'
 
@@ -119,7 +119,7 @@ const handleAction = (obj:actionObject) => {
 		sendEmail(obj);
 	}else if(action === 'pause'){
 		handleSubscriptionStatus(obj.row, 'pause');
-	}else if(action === 'start'){
+	}else if(action === 'activate'){
 		handleSubscriptionStatus(obj.row, 'activate');
 	}else if(action === 'cancel'){
 		data.show_popup = true;

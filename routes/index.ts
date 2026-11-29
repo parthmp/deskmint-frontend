@@ -85,6 +85,7 @@ import EmailSettingsPaymentRequestsContent from '../src/components/settings/emai
 import EmailSettingsRecurringInvoiceContent from '../src/components/settings/email/blocks/EmailSettingsRecurringInvoiceContent.vue';
 import RecurringInvoiceView from '../src/components/recurring_invoices/RecurringInvoiceView.vue';
 import InvoiceRefund from '../src/components/invoices/InvoiceRefund.vue';
+import EmailSettingsRefundsContent from '../src/components/settings/email/blocks/EmailSettingsRefundsContent.vue';
 
 const routes = [
 	{
@@ -492,6 +493,11 @@ const routes = [
 					{
 						path:  '/settings/email/payment-requests',
 						component: EmailSettingsPaymentRequestsContent,
+						meta: { requires_auth: true }
+					},
+					{
+						path:  '/settings/email/refunds',
+						component: EmailSettingsRefundsContent,
 						meta: { requires_auth: true }
 					},
 					{

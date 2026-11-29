@@ -521,35 +521,45 @@ export default defineComponent({
 						submenu: []
 					},
 					{
-						path: '/vendors',
+						path: '/vault',
 						icon: 'IconBuildingCommunity',
 						icon_size: 22,
-						menu_text: 'Vendors',
+						menu_text: 'Vault',
 						has_submenu : false,
 						show_submenu : false,
 						is_active: false,
 						submenu: []
 					},
-					{
-						path: '/purchase-orders',
-						icon: 'IconFileDescription',
-						icon_size: 22,
-						menu_text: 'Purchase Orders',
-						has_submenu : false,
-						show_submenu : false,
-						is_active: false,
-						submenu: []
-					},
-					{
-						path: '/expenses',
-						icon: 'IconMoneybagMove',
-						icon_size: 22,
-						menu_text: 'Expenses',
-						has_submenu : false,
-						show_submenu : false,
-						is_active: false,
-						submenu: []
-					},
+					// {
+					// 	path: '/vendors',
+					// 	icon: 'IconBuildingCommunity',
+					// 	icon_size: 22,
+					// 	menu_text: 'Vendors',
+					// 	has_submenu : false,
+					// 	show_submenu : false,
+					// 	is_active: false,
+					// 	submenu: []
+					// },
+					// {
+					// 	path: '/purchase-orders',
+					// 	icon: 'IconFileDescription',
+					// 	icon_size: 22,
+					// 	menu_text: 'Purchase Orders',
+					// 	has_submenu : false,
+					// 	show_submenu : false,
+					// 	is_active: false,
+					// 	submenu: []
+					// },
+					// {
+					// 	path: '/expenses',
+					// 	icon: 'IconMoneybagMove',
+					// 	icon_size: 22,
+					// 	menu_text: 'Expenses',
+					// 	has_submenu : false,
+					// 	show_submenu : false,
+					// 	is_active: false,
+					// 	submenu: []
+					// },
 					{
 						path: '/reports',
 						icon: 'IconChartDots',
