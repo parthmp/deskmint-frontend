@@ -18,9 +18,20 @@
 					Send email with invoice
 				</span>
 			</span>
+			<br>
+			<span v-if="!data.local_disabled" class="flex gap-5">
+				<input-switch v-model="smart_credit_notes" />
+				<span>
+					<p @click.prevent="smart_credit_notes = !smart_credit_notes">Enable smart credit notes for this invoice</p>
+					<a href="javascript:;" class="block mt-2" @click="data.show_smart_credit_notes_popup = true">Whats this?</a>
+				</span>
+				
+			</span>
+			
 			<input-button v-if="!data.local_disabled" :disabled="data.btn_disabled_local" btn_text="Save" icon="iconCheck" class="lg:float-end" />
 			<div class="clear-both"></div>
 		</form>
+		<SmartCreditNotePopup v-model="data.show_smart_credit_notes_popup"></SmartCreditNotePopup>
 	</div>
 </template>
 
@@ -30,6 +41,8 @@
 	import InputButton from '../../inputs/InputButton.vue';
 	import InputSwitch from '../../inputs/InputSwitch.vue';
 	import InputSelect from '../../inputs/InputSelect.vue';
+	import SmartCreditNotePopup from '../../blocks/SmartCreditNotePopup.vue';
+
 
 	interface InputComponent {
 		validate: () => boolean
@@ -42,9 +55,14 @@
 		default: true 
 	});
 
+	const smart_credit_notes = defineModel('smart_credit_notes', { 
+		default: true 
+	});
+
 	const data = reactive({
 		btn_disabled_local : false,
-		local_disabled : false
+		local_disabled : false,
+		show_smart_credit_notes_popup: false
 	});
 
 	const props = defineProps({

@@ -66,6 +66,9 @@ type SettingsTab = {
 	send_email: boolean,
 	send_email_for_invoice: boolean,
 	start_subscription: boolean,
+	smart_credit_notes: boolean,
+	show_smart_credit_notes_popup: boolean,
+	total_changed: boolean,
 	show_start_subscription: boolean,
 	btn_disabled: boolean,
 	show_custom : boolean,
@@ -160,6 +163,8 @@ const a_data = reactive<InvoiceCreateEditInterface>({
 		send_email: true,
 		send_email_for_invoice: true,
 		start_subscription: false,
+		smart_credit_notes: true,
+		show_smart_credit_notes_popup : false,
 		show_start_subscription: false,
 		btn_disabled: false,
 		show_custom : false,
@@ -167,6 +172,7 @@ const a_data = reactive<InvoiceCreateEditInterface>({
 		original_frequency : 0,
 		original_frequency_days : 0,
 		is_stripe_active : false,
+		total_changed : false,
 		modified : false
 	}
 });
@@ -300,6 +306,7 @@ const submitRecurringInvoice = async () : Promise<void> => {
 			frequency : a_data.settings_tab.frequency.value,
 			custom_frequency_days : a_data.settings_tab.custom_frequency.value,
 			send_email : a_data.settings_tab.send_email,
+			smart_credit_notes : a_data.settings_tab.smart_credit_notes,
 			send_email_for_invoice : a_data.settings_tab.send_email_for_invoice,
 			mark_invoices_paid : a_data.settings_tab.mark_invoices_paid,
 			payment_type : a_data.settings_tab.payment_type.value,
@@ -365,6 +372,7 @@ const fetchRecurringInvoice = async (recurring_invoice_id : number) : Promise<vo
 	a_data.settings_tab.original_frequency_days = rd.invoice.custom_frequency_days;
 	a_data.settings_tab.is_stripe_active = rd.is_stripe_active;
 	a_data.settings_tab.mark_invoices_paid = +rd.invoice.mark_paid_automatically === 1 ? true : false;
+	a_data.settings_tab.smart_credit_notes = +rd.invoice.smart_credit_notes === 1 ? true : false;
 	
 	//a_data.settings_tab.subscription_start_datetime.value = rd.invoice.payment_type;
 	

@@ -19,7 +19,7 @@
 					</div>
 				</template>
 				<template v-slot:tab-2>
-					<SettingsTab :btn_disabled="a_data.btn_disabled" :disabled="data.locked" v-model:payment_gateway="a_data.payment_gateway" v-model:send_invoice_in_email="a_data.send_invoice_in_email" v-model:gateways="a_data.gateways" @validated="handleSettingsValidated" ref="settings_tab_ref"></SettingsTab>
+					<SettingsTab :btn_disabled="a_data.btn_disabled" :disabled="data.locked" v-model:payment_gateway="a_data.payment_gateway" v-model:smart_credit_notes="a_data.enable_smart_credit_notes" v-model:send_invoice_in_email="a_data.send_invoice_in_email" v-model:gateways="a_data.gateways" @validated="handleSettingsValidated" ref="settings_tab_ref"></SettingsTab>
 				</template>
 			</tabs>
 		</div>
@@ -56,6 +56,7 @@ import common from '../../helpers/common.ts';
 			error:string
 		},
 		send_invoice_in_email: boolean,
+		enable_smart_credit_notes: boolean,
 		gateways: Array<string>,
 		btn_disabled: boolean,
 		mode: string,
@@ -88,6 +89,7 @@ import common from '../../helpers/common.ts';
 			error : ''
 		},
 		send_invoice_in_email : true,
+		enable_smart_credit_notes : true,
 		gateways : [],
 		btn_disabled : false,
 		mode : 'create',
@@ -181,7 +183,8 @@ import common from '../../helpers/common.ts';
 
 			const post_settings = {
 				payment_gateway : a_data.payment_gateway.value,
-				send_invoice_in_email : a_data.send_invoice_in_email
+				send_invoice_in_email : a_data.send_invoice_in_email,
+				enable_smart_credit_notes : a_data.enable_smart_credit_notes
 			};
 			
 			const post_data = {
@@ -271,6 +274,10 @@ import common from '../../helpers/common.ts';
 		
 		data.invoice_terms = response.data.invoice.invoice_terms;
 		a_data.fetched = true;
+		
+		a_data.enable_smart_credit_notes = +response.data.invoice.smart_credit_notes === 1 ? true : false;
+		
+
 		
 	}
 

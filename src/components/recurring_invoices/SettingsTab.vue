@@ -37,22 +37,22 @@
 			/>
 			
 			<InputNumber v-if="data.show_custom" v-model="data.custom_frequency.value" :error="data.custom_frequency.error" label="Custom frequency in days" min="1" max="365" placeholder="Custom frequency in days" ref="custom_frequency_ref" :required="data.show_custom"></InputNumber>
-			<br>
-			<span v-if="!data.disabled" class="flex gap-5 items-center">
+			
+			<span v-if="!data.disabled" class="flex gap-5 items-center mt-7">
 				<input-switch v-model="data.send_email" />
 				<span @click.prevent="data.send_email = !data.send_email">
 					Send email for recurring invoice (Notifying the client about recurring invoice creation/updation)
 				</span>
 			</span>
-			<br>
-			<span v-if="!data.disabled" class="flex gap-5 items-center">
+			
+			<span v-if="!data.disabled" class="flex gap-5 items-center mt-7">
 				<input-switch v-model="data.send_email_for_invoice" />
 				<span @click.prevent="data.send_email_for_invoice = !data.send_email_for_invoice">
 					Send email for invoice generation (Sending an invoice when this recurring invoice entry creates invoices with frequencies/intervals)
 				</span>
 			</span>
-			<br>
-			<div v-if="(+data.payment_gateway.value !== +data.none_gateway_value) && data.modified">
+			
+			<div v-if="(+data.payment_gateway.value !== +data.none_gateway_value) && data.modified" class="mt-7">
 				<div class="flex gap-5 items-center">
 					<input-switch v-model="data.modified_charge_customer" />
 					<span @click.prevent="data.modified_charge_customer = !data.modified_charge_customer">
@@ -60,13 +60,13 @@
 					</span>
 				</div>
 			</div>
-			<br>
+			
 			<span v-if="(!data.disabled && data.show_start_subscription) || ((!data.modified_charge_customer) && ((+data.payment_gateway.value !== +data.none_gateway_value) && data.modified))">
 				<!-- <input-switch v-model="data.start_subscription" />
 				<span @click.prevent="data.start_subscription = !data.start_subscription">
 					Start subscription
 				</span> -->
-				<input-date-time mode="datetime" label="Generate invoice on/after" v-model="data.subscription_start_datetime.value" :error="data.subscription_start_datetime.error" :required="true" ref="subscription_start_datetime_ref" placeholder="Select start date"></input-date-time>
+				<input-date-time mode="datetime" label="Generate invoice on/after" v-model="data.subscription_start_datetime.value" :error="data.subscription_start_datetime.error" :required="true" ref="subscription_start_datetime_ref" placeholder="Select start date" class="mt-3!"></input-date-time>
 			</span>
 			<br>
 			<span v-if="!data.disabled && data.show_start_subscription" class="flex gap-5 items-center">
@@ -75,6 +75,15 @@
 					Mark generated invoices paid automatically
 				</span>
 			</span>
+
+			<span class="flex gap-5 items-center mt-7">
+				<input-switch v-model="data.smart_credit_notes" />
+				<span>
+					<p @click.prevent="data.smart_credit_notes = !data.smart_credit_notes">Enable smart credit notes for this invoice</p>
+					<a href="javascript:;" class="block mt-2" @click="data.show_smart_credit_notes_popup = true">Whats this?</a>
+				</span>
+				
+			</span>
 			
 			
 			
@@ -82,6 +91,7 @@
 			<input-button v-if="!data.disabled" :disabled="data.btn_disabled" btn_text="Save" icon="iconCheck" class="lg:float-end" />
 			<div class="clear-both"></div>
 		</form>
+		<SmartCreditNotePopup v-model="data.show_smart_credit_notes_popup"></SmartCreditNotePopup>
 	</div>
 </template>
 <script lang="ts" setup>
@@ -92,6 +102,7 @@ import InputSwitch from '../inputs/InputSwitch.vue';
 import InputNumber from '../inputs/InputNumber.vue';
 import InputDateTime from '../inputs/InputDateTime.vue';
 import { reactive, ref, watch } from 'vue';
+import SmartCreditNotePopup from '../blocks/SmartCreditNotePopup.vue';
 
 type DataType = {
 	payment_gateway: { value: string; error: string };
@@ -99,9 +110,9 @@ type DataType = {
 	custom_frequency: { value: string; error: string };
 	payment_type: { value: string; error: string };
 	subscription_start_datetime: { value: string | Date | null; error: string };
-	payment_gateways: [];                          
-	frequencies: [];                          
-	payment_types: [];                          
+	payment_gateways: Array<{text : string, value : number}>;                          
+	frequencies: Array<{text : string, value : number}>;                          
+	payment_types: Array<{text : string, value : number}>;                          
 	mode: string;
 	none_gateway_value: string | number;
 	disabled: boolean;
@@ -110,6 +121,8 @@ type DataType = {
 	mark_invoices_paid: boolean;
 	btn_disabled: boolean;
 	send_email: boolean;
+	show_smart_credit_notes_popup: boolean;
+	smart_credit_notes: boolean;
 	original_frequency: number;
 	send_email_for_invoice: boolean;
 	modified_charge_customer: boolean;
