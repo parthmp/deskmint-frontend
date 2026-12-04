@@ -1,11 +1,11 @@
 <template>
 	<div class="p-1 pt-0" :class="{'overflow-y-auto overflow-x-auto max-h-[400px] styled-scrollbar': overflow}">
-		<draggable group="fields" @start="true" @end="emitModel" v-model="data.rows" item-key="id" :animation="200">
+		<draggable group="fields" @start="true" @end="emitModel" v-model="data.rows" item-key="id" :animation="200" handle=".drag-handle">
 			<template #item="{element, index}">
 				<transition-group name="fade" tag="div">
 					<div class="px-5 py-2 mt-3 rounded-xl shadow-sm outline-1 outline-deskmint-green-light dark:bg-deskmint-cyan-light" :key="element.id">
 						<span class="float-start">
-							<span class="col-span-4 lg:col-span-8 flex"><icon-grain class="inline-block" /><span class="grow">&nbsp;{{element.text}}</span></span>
+							<span class="col-span-4 lg:col-span-8 flex"><icon-grain class="inline-block drag-handle" /><span class="grow">&nbsp;{{element.text}}</span></span>
 						</span>
 						<icon-trash v-if="delete" @click.prevent="removeRow(index)" class="float-end cursor-pointer text-red-500!"></icon-trash>
 						<div class="clear-both"></div>
