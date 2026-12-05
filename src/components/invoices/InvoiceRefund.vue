@@ -40,6 +40,11 @@
 						<InputSwitch v-model="data.send_email"></InputSwitch>
 						<span @click="data.send_email = !data.send_email">Send refund email with credit note attached to the client</span>
 					</label>
+
+					<label for="" class="flex gap-5 mt-10">
+						<InputSwitch v-model="data.make_api_calls"></InputSwitch>
+						<span @click="data.make_api_calls = !data.make_api_calls">Make API calls to payment gateway for online payments</span>
+					</label>
 					
 					<input-button :disabled="data.btn_disabled" btn_text="Save" icon="iconCheck" class="lg:float-end" @click="handleRefunds" />
 					<div class="clear-both"></div>
@@ -129,6 +134,7 @@ interface InvoiceRefundIF {
 	btn_disabled : boolean,
 	dropdown_loaded: boolean,
 	send_email: boolean,
+	make_api_calls: boolean,
 	refund_options_original : Array<rowObj>,
 	refund_options_removed_ids : Array<number>,
 	refund_options : Array<rowObj>,
@@ -159,6 +165,7 @@ const data = reactive<InvoiceRefundIF>({
 	btn_disabled : false,
 	dropdown_loaded: false,
 	send_email: true,
+	make_api_calls: true,
 	refund_options_original : [],
 	refund_options_removed_ids : [],
 	refund_options : [],
@@ -288,6 +295,7 @@ const handleRefunds = async () : Promise<void> => {
 		const response = await api.post(`manage-invoices/refunds/issue/${data.invoice_id}`, {
 			refund_full : data.refund_full,
 			send_email : data.send_email,
+			make_api_calls : data.make_api_calls,
 			refund_entries : data.refund_form_data
 		});
 
